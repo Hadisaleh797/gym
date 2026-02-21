@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strong Era - Premium Fitness Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <h1 class="logo">💪 Strong Era</h1>
+        <p class="tagline">Your Premium Fitness Companion</p>
+      </div>
+      <div class="header-badges">
+        <div class="streak-badge">
+          <span class="streak-icon">🔥</span>
+          <span class="streak-text">Streak: <span id="streakCount">0</span> days</span>
+        </div>
+        <div class="stats-badge">
+          <span class="stats-icon">📊</span>
+          <span class="stats-text">Workouts: <span id="totalWorkouts">0</span></span>
+        </div>
+        <div class="premium-toggle">
+          <label class="switch">
+            <input type="checkbox" id="premiumToggle" onclick="togglePremium()">
+            <span class="slider"></span>
+          </label>
+          <span id="premiumLabel" class="premium-label">Premium</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Dashboard Stats -->
+    <section class="section dashboard">
+      <h2 class="section-title">📈 Today's Summary</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">🔥</span>
+          <div class="stat-content">
+            <span class="stat-label">Calories</span>
+            <span class="stat-value" id="caloriesDisplay">0</span>
+            <span class="stat-unit">kcal / 2000</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">💧</span>
+          <div class="stat-content">
+            <span class="stat-label">Water</span>
+            <span class="stat-value" id="waterDisplaySimple">0</span>
+            <span class="stat-unit">glasses / 8</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">😴</span>
+          <div class="stat-content">
+            <span class="stat-label">Sleep</span>
+            <span class="stat-value" id="sleepDisplay">0</span>
+            <span class="stat-unit">hours</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⚖️</span>
+          <div class="stat-content">
+            <span class="stat-label">Weight</span>
+            <span class="stat-value" id="weightDisplay">-</span>
+            <span class="stat-unit">kg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motivation & Quote -->
+    <section class="section">
+      <div id="motivationCard" class="motivation-card">
+        <div class="motivation-content">
+          <span class="motivation-icon">⭐</span>
+          <div class="motivation-text">
+            <p id="dailyQuote" style="margin: 0; text-align: center; font-style: italic; color: var(--text-secondary);">Loading inspiration...</p>
+            <p id="quoteAuthor" style="margin: 8px 0 0 0; text-align: center; font-size: 0.9rem; color: #888;">— Daily Motivation</p>
+          </div>
+        </div>
+        <button onclick="getNewQuote()" style="width: 100%; padding: 10px; margin-top: 15px; background: rgba(255, 0, 110, 0.2); border: 1px solid var(--primary-pink); color: var(--secondary-pink); border-radius: 8px; cursor: pointer; font-weight: 600; font-family: Poppins;">Get Inspired 🔄</button>
+      </div>
+    </section>
+
+    <!-- Workout Goals -->
+    <section class="section">
+      <h2 class="section-title">🎯 Your Goals</h2>
+      <div class="goals-container">
+        <input type="text" id="goalInput" placeholder="E.g., Do 50 push-ups, reach 100kg bench press" style="width: 100%; padding: 12px; border-radius: 10px; border: 1.5px solid var(--border-color); background: rgba(255, 255, 255, 0.05); color: var(--text-primary); margin-bottom: 12px; font-family: Poppins;">
+        <button onclick="addGoal()" style="width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary-pink), #ff1493); border: none; color: white; border-radius: 10px; font-weight: 600; cursor: pointer; font-family: Poppins; margin-bottom: 20px;">+ Add Goal</button>
+        <div id="goalsView"></div>
+      </div>
+    </section>
+
+    <!-- Workout Selection -->
+    <section class="section">
+      <h2 class="section-title">💪 Select Your Workout</h2>
+      <div class="workout-buttons">
+        <button class="workout-btn" onclick="startWorkout('Lower Body')">
+          <span class="workout-icon">🦵</span>
+          <span class="workout-name">Lower Body</span>
+        </button>
+        <button class="workout-btn" onclick="startWorkout('Upper Body')">
+          <span class="workout-icon">💪</span>
+          <span class="workout-name">Upper Body</span>
+        </button>
+        <button class="workout-btn" onclick="startWorkout('Glutes Focus')">
+          <span class="workout-icon">🍑</span>
+          <span class="workout-name">Glutes Focus</span>
+        </button>
+        <button class="workout-btn" onclick="startWorkout('Active Recovery')">
+          <span class="workout-icon">🧘</span>
+          <span class="workout-name">Recovery</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Premium Programs -->
+    <section class="section">
+      <div class="premium-section">
+        <h2 class="section-title">🌟 Premium</h2>
+        <p style="color:var(--text-secondary);margin:0 0 12px 0;">Unlock exclusive multi-week programs, auto inspirational quotes, and enhanced analytics.</p>
+        <button class="premium-cta" onclick="showPremiumPrograms()">View Premium Programs</button>
+      </div>
+    </section>
+
+    <!-- Workout Container -->
+    <div id="workoutContainer"></div>
+
+    <!-- Calorie Tracker -->
+    <section class="section">
+      <h2 class="section-title">🔥 Calorie Tracker</h2>
+      <div class="calorie-tracker">
+        <div class="calorie-info">
+          <div class="calorie-goal">
+            <span class="calorie-label">Daily Goal:</span>
+            <span class="calorie-amount" id="calorieGoal">2000</span> kcal
+          </div>
+          <div class="calorie-progress">
+            <span class="calorie-label">Consumed:</span>
+            <span class="calorie-amount" id="calorieConsumed">0</span> kcal
+          </div>
+        </div>
+        <div class="calorie-inputs">
+          <input type="number" id="calorieInput" placeholder="Enter calories" min="0">
+          <button class="calorie-btn" onclick="addCalorie()">Add Calories</button>
+          <button class="calorie-btn" onclick="resetCalories()" style="background: rgba(255,255,255,0.06); color: var(--text-primary); margin-left:8px;">Reset</button>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="calorieProgressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sleep Tracker -->
+    <section class="section">
+      <h2 class="section-title">😴 Sleep Tracker</h2>
+      <div class="sleep-tracker">
+        <div class="sleep-inputs">
+          <input type="number" id="sleepInput" placeholder="Hours slept" min="0" max="24" step="0.5">
+          <button class="sleep-btn" onclick="addSleep()">Log Sleep</button>
+        </div>
+        <div id="sleepView"></div>
+      </div>
+    </section>
+
+    <!-- Body Measurements -->
+    <section class="section">
+      <h2 class="section-title">📏 Full Body Measurements</h2>
+      <div class="measurements-container">
+        <div class="metric-input-group">
+          <label for="weightInput">Weight (kg)</label>
+          <input type="number" id="weightInput" placeholder="Enter weight" step="0.1">
+          <button class="metric-btn" onclick="updateWeight()">Update</button>
+        </div>
+        <div class="metric-input-group">
+          <label for="heightInput">Height (cm)</label>
+          <input type="number" id="heightInput" placeholder="Enter height" step="0.1">
+          <button class="metric-btn" onclick="updateHeight()">Update</button>
+        </div>
+        <div class="metric-input-group">
+          <label for="chestInput">Chest (cm)</label>
+          <input type="number" id="chestInput" placeholder="Enter chest" step="0.1">
+          <button class="metric-btn" onclick="updateChest()">Update</button>
+        </div>
+        <div class="metric-input-group">
+          <label for="waistInput">Waist (cm)</label>
+          <input type="number" id="waistInput" placeholder="Enter waist" step="0.1">
+          <button class="metric-btn" onclick="updateWaist()">Update</button>
+        </div>
+        <div class="metric-input-group">
+          <label for="armsInput">Arms (cm)</label>
+          <input type="number" id="armsInput" placeholder="Enter arms" step="0.1">
+          <button class="metric-btn" onclick="updateArms()">Update</button>
+        </div>
+        <div class="metric-input-group">
+          <label for="legsInput">Legs (cm)</label>
+          <input type="number" id="legsInput" placeholder="Enter legs" step="0.1">
+          <button class="metric-btn" onclick="updateLegs()">Update</button>
+        </div>
+      </div>
+      <div id="metricsView" class="metrics-display"></div>
+    </section>
+
+    <!-- Weekly View -->
+    <section class="section" id="weeklySection">
+      <h2 class="section-title">📅 This Week</h2>
+      <div id="weeklyView" class="records-grid"></div>
+    </section>
+
+    <!-- Personal Records -->
+    <section class="section" id="prSection">
+      <h2 class="section-title">🏆 Personal Records</h2>
+      <div id="prView" class="records-grid"></div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="section">
+      <h2 class="section-title">🎖️ Achievements</h2>
+      <div id="achievementsView" class="achievements-grid"></div>
+    </section>
+
+    <!-- Workout Tips -->
+    <section class="section">
+      <h2 class="section-title">📚 Quick Workout Guide</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>🎯 Getting Started</h3>
+          <p>Click the <strong>"ℹ️ How-To"</strong> button on any exercise to see detailed instructions, difficulty level, and pro tips!</p>
+        </div>
+        <div class="tip-card">
+          <h3>💪 Rest Days Matter</h3>
+          <p>Don't workout every day! Take 1-2 rest days per week to let your muscles recover and grow.</p>
+        </div>
+        <div class="tip-card">
+          <h3>🎲 Progressive Overload</h3>
+          <p>Gradually increase weight or reps each week. Small improvements add up to big results!</p>
+        </div>
+        <div class="tip-card">
+          <h3>⏳ Rest Periods</h3>
+          <p>Rest 60-90 seconds between sets for strength. Rest 30-45 seconds for muscle building.</p>
+        </div>
+        <div class="tip-card">
+          <h3>🥗 Fuel Your Body</h3>
+          <p>Eat protein after workouts to build muscle. Track your calories to meet your fitness goals.</p>
+        </div>
+        <div class="tip-card">
+          <h3>😴 Sleep = Gains</h3>
+          <p>Aim for 7-9 hours of sleep per night. That's when your muscles actually grow!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Water Tracker -->
+    <section class="section">
+      <h2 class="section-title">💧 Water Intake</h2>
+      <div class="water-tracker">
+        <div class="water-info">
+          <div class="water-goal">
+            <span class="water-label">Daily Goal:</span>
+            <span class="water-amount" id="waterGoal">8</span> glasses
+          </div>
+          <div class="water-progress">
+            <span class="water-label">Consumed:</span>
+            <span class="water-amount" id="waterConsumed">0</span> glasses
+          </div>
+        </div>
+        <div class="water-buttons">
+          <button class="water-btn" onclick="addWater()">+ Add Glass</button>
+          <button class="water-btn reset-btn" onclick="resetWater()">Reset</button>
+        </div>
+        <div class="water-progress-bar">
+          <div class="progress-fill" id="waterProgressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rest Timer -->
+    <div id="restTimer" class="rest-timer hidden">
+      <div class="timer-content">
+        <span class="timer-icon">⏳</span>
+        <span class="timer-text">Rest: <span id="timerCount">60</span>s</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
